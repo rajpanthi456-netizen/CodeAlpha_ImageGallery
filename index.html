@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeAlpha | Image Gallery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101014;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #aaa;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px;
+}
+
+.filters button {
+    padding: 10px 22px;
+    border: 1px solid #555;
+    border-radius: 25px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+}
+
+.gallery {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.gallery-item {
+    height: 260px;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item.hidden {
+    display: none;
+}
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(transparent, #000);
+    font-size: 18px;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.lightbox button {
+    position: absolute;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+.close {
+    top: 20px;
+    right: 30px;
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+#imageTitle {
+    position: absolute;
+    bottom: 15px;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .gallery-item {
+        height: 170px;
+    }
+
+    .lightbox {
+        padding: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Explore The Gallery</h1>
+    <p>Discover beautiful moments around the world</p>
+</header>
+
+<div class="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="nature">Nature</button>
+    <button data-filter="city">City</button>
+    <button data-filter="animals">Animals</button>
+</div>
+
+<div class="gallery" id="gallery">
+
+    <div class="gallery-item" data-category="nature">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Mountain lake">
+        <div class="caption">Beautiful Nature</div>
+    </div>
+
+    <div class="gallery-item" data-category="city">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800" alt="City skyline">
+        <div class="caption">City Lights</div>
+    </div>
+
+    <div class="gallery-item" data-category="animals">
+        <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=800" alt="Fox">
+        <div class="caption">Wildlife</div>
+    </div>
+
+    <div class="gallery-item" data-category="nature">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" alt="Forest">
+        <div class="caption">Green Forest</div>
+    </div>
+
+    <div class="gallery-item" data-category="city">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800" alt="City at night">
+        <div class="caption">Night View</div>
+    </div>
+
+    <div class="gallery-item" data-category="animals">
+        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=800" alt="Elephant">
+        <div class="caption">Elephant</div>
+    </div>
+
+    <div class="gallery-item" data-category="nature">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800" alt="Sunrise">
+        <div class="caption">Sunrise</div>
+    </div>
+
+    <div class="gallery-item" data-category="animals">
+        <img src="https://images.unsplash.com/photo-1551717743-49959800b1f6?w=800" alt="Dog">
+        <div class="caption">Cute Animal</div>
+    </div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+    <button class="close" id="close">&times;</button>
+    <button class="prev" id="prev">&#10094;</button>
+    <img id="lightboxImage" src="" alt="Preview">
+    <button class="next" id="next">&#10095;</button>
+    <p id="imageTitle"></p>
+</div>
+
+<footer>
+    <p>© 2026 Image Gallery | CodeAlpha Internship Project</p>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll(".filters button");
+const items = document.querySelectorAll(".gallery-item");
+
+const lightbox = document.getElementById("lightbox");
+const preview = document.getElementById("lightboxImage");
+const title = document.getElementById("imageTitle");
+
+let visibleItems = [...items];
+let currentIndex = 0;
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        buttons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        items.forEach(item => {
+            const match =
+                filter === "all" ||
+                item.dataset.category === filter;
+
+            item.classList.toggle("hidden", !match);
+        });
+
+        visibleItems = [...items].filter(
+            item => !item.classList.contains("hidden")
+        );
+    });
+});
+
+function showImage(index) {
+    if (!visibleItems.length) return;
+
+    currentIndex =
+        (index + visibleItems.length) % visibleItems.length;
+
+    const item = visibleItems[currentIndex];
+
+    preview.src = item.querySelector("img").src;
+    title.textContent = item.querySelector(".caption").textContent;
+
+    lightbox.classList.add("show");
+}
+
+items.forEach(item => {
+    item.addEventListener("click", () => {
+        currentIndex = visibleItems.indexOf(item);
+        showImage(currentIndex);
+    });
+});
+
+document.getElementById("close").onclick = () => {
+    lightbox.classList.remove("show");
+};
+
+document.getElementById("next").onclick = () => {
+    showImage(currentIndex + 1);
+};
+
+document.getElementById("prev").onclick = () => {
+    showImage(currentIndex - 1);
+};
+
+document.addEventListener("keydown", event => {
+    if (!lightbox.classList.contains("show")) return;
+
+    if (event.key === "Escape") {
+        lightbox.classList.remove("show");
+    }
+
+    if (event.key === "ArrowRight") {
+        showImage(currentIndex + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        showImage(currentIndex - 1);
+    }
+});
+</script>
+
+</body>
+</html>
